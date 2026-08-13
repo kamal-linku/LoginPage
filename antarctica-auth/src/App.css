@@ -1,0 +1,683 @@
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  overflow: hidden;
+  font-family:
+    Inter,
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+  background: #061421;
+  color: white;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+/* =========================
+   MAIN
+========================= */
+
+.app {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: #061421;
+}
+
+/* =========================
+   3D SCENE
+========================= */
+
+.three-scene {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.three-scene canvas {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* =========================
+   CINEMATIC OVERLAY
+========================= */
+
+.scene-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+
+  background:
+    linear-gradient(
+      90deg,
+      rgba(3, 17, 27, 0.88) 0%,
+      rgba(3, 17, 27, 0.45) 45%,
+      rgba(3, 17, 27, 0.25) 100%
+    );
+
+  box-shadow:
+    inset 0 0 180px
+    rgba(0, 0, 0, 0.65);
+}
+
+/* =========================
+   LOGO
+========================= */
+
+.logo {
+  position: absolute;
+  top: 30px;
+  left: 45px;
+
+  z-index: 10;
+
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 5px;
+
+  text-shadow:
+    0 2px 15px rgba(0, 0, 0, 0.5);
+}
+
+.logo span {
+  color: #8de4ff;
+}
+
+.logo-symbol {
+  margin-right: 10px;
+  color: #bcefff;
+}
+
+/* =========================
+   CONTENT
+========================= */
+
+.content {
+  position: relative;
+
+  z-index: 5;
+
+  width: 100%;
+  height: 100%;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  padding:
+    80px
+    7vw
+    40px;
+
+  gap: 60px;
+}
+
+/* =========================
+   INTRO
+========================= */
+
+.intro {
+  width: 50%;
+  max-width: 650px;
+}
+
+.location {
+  display: flex;
+
+  align-items: center;
+
+  gap: 10px;
+
+  margin-bottom: 25px;
+
+  color: #9ce9ff;
+
+  font-size: 11px;
+
+  letter-spacing: 4px;
+
+  font-weight: 600;
+}
+
+.location-dot {
+  width: 7px;
+  height: 7px;
+
+  border-radius: 50%;
+
+  background: #8ce6ff;
+
+  box-shadow:
+    0 0 15px
+    #8ce6ff;
+
+  animation:
+    pulse 2s infinite;
+}
+
+@keyframes pulse {
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.3;
+  }
+}
+
+.intro h1 {
+  margin: 0;
+
+  font-size:
+    clamp(50px, 5.5vw, 85px);
+
+  line-height: 0.98;
+
+  letter-spacing: -4px;
+
+  font-weight: 600;
+
+  text-shadow:
+    0 10px 40px
+    rgba(0, 0, 0, 0.45);
+}
+
+.intro h1 span {
+  color: #9be9ff;
+
+  text-shadow:
+    0 0 35px
+    rgba(120, 220, 255, 0.2);
+}
+
+.intro > p {
+  margin-top: 30px;
+
+  max-width: 420px;
+
+  color:
+    rgba(255, 255, 255, 0.65);
+
+  font-size: 15px;
+
+  line-height: 1.8;
+}
+
+.temperature {
+  margin-top: 35px;
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 15px;
+}
+
+.temperature span {
+  font-size: 28px;
+
+  font-weight: 600;
+}
+
+.temperature small {
+  color:
+    rgba(255, 255, 255, 0.45);
+
+  letter-spacing: 2px;
+
+  font-size: 9px;
+}
+
+/* =========================
+   AUTH CARD
+========================= */
+
+.auth-card {
+  position: relative;
+
+  width: min(430px, 90vw);
+
+  border-radius: 25px;
+
+  overflow: hidden;
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.16),
+      rgba(255, 255, 255, 0.055)
+    );
+
+  border:
+    1px solid
+    rgba(255, 255, 255, 0.2);
+
+  backdrop-filter:
+    blur(30px);
+
+  -webkit-backdrop-filter:
+    blur(30px);
+
+  box-shadow:
+    0 35px 100px
+    rgba(0, 0, 0, 0.5),
+
+    inset 0 1px 0
+    rgba(255, 255, 255, 0.2);
+}
+
+.card-glow {
+  position: absolute;
+
+  width: 180px;
+  height: 180px;
+
+  right: -80px;
+  top: -100px;
+
+  border-radius: 50%;
+
+  background:
+    rgba(120, 220, 255, 0.18);
+
+  filter: blur(50px);
+
+  pointer-events: none;
+}
+
+.card-content {
+  position: relative;
+
+  z-index: 2;
+
+  padding: 35px;
+}
+
+/* =========================
+   CARD HEADER
+========================= */
+
+.card-top {
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+
+  margin-bottom: 18px;
+}
+
+.mini-label {
+  color: #8de4ff;
+
+  font-size: 9px;
+
+  letter-spacing: 3px;
+
+  font-weight: 700;
+}
+
+.secure {
+  font-size: 9px;
+
+  color:
+    rgba(255, 255, 255, 0.45);
+
+  letter-spacing: 1px;
+}
+
+.auth-card h2 {
+  margin: 0;
+
+  font-size: 34px;
+
+  font-weight: 600;
+
+  letter-spacing: -1px;
+}
+
+.description {
+  color:
+    rgba(255, 255, 255, 0.52);
+
+  font-size: 13px;
+
+  line-height: 1.6;
+
+  margin:
+    10px 0
+    28px;
+}
+
+/* =========================
+   FORM
+========================= */
+
+.field {
+  margin-bottom: 18px;
+}
+
+.field label {
+  display: block;
+
+  margin-bottom: 7px;
+
+  color:
+    rgba(255, 255, 255, 0.55);
+
+  font-size: 9px;
+
+  letter-spacing: 2px;
+
+  font-weight: 600;
+}
+
+.input-wrapper {
+  position: relative;
+}
+
+.input-icon {
+  position: absolute;
+
+  left: 14px;
+
+  top: 50%;
+
+  transform:
+    translateY(-50%);
+
+  opacity: 0.55;
+
+  font-size: 14px;
+
+  pointer-events: none;
+}
+
+.field input {
+  width: 100%;
+
+  height: 49px;
+
+  padding:
+    0 15px 0 42px;
+
+  border-radius: 11px;
+
+  border:
+    1px solid
+    rgba(255, 255, 255, 0.13);
+
+  outline: none;
+
+  color: white;
+
+  background:
+    rgba(0, 0, 0, 0.18);
+
+  transition:
+    0.25s;
+}
+
+.field input::placeholder {
+  color:
+    rgba(255, 255, 255, 0.25);
+}
+
+.field input:focus {
+  border-color:
+    rgba(145, 229, 255, 0.7);
+
+  background:
+    rgba(0, 0, 0, 0.25);
+
+  box-shadow:
+    0 0 0 3px
+    rgba(100, 210, 255, 0.07);
+}
+
+/* =========================
+   FORGOT
+========================= */
+
+.forgot {
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+
+  margin:
+    -5px 0
+    18px;
+
+  font-size: 10px;
+}
+
+.remember {
+  display: flex;
+
+  align-items: center;
+
+  gap: 6px;
+
+  color:
+    rgba(255, 255, 255, 0.45);
+}
+
+.remember input {
+  accent-color: #83dfff;
+}
+
+.forgot button {
+  background: none;
+
+  border: none;
+
+  color: #8de4ff;
+
+  cursor: pointer;
+
+  font-size: 10px;
+}
+
+/* =========================
+   SUBMIT
+========================= */
+
+.submit {
+  width: 100%;
+
+  height: 52px;
+
+  border: none;
+
+  border-radius: 12px;
+
+  cursor: pointer;
+
+  display: flex;
+
+  justify-content: center;
+
+  align-items: center;
+
+  gap: 15px;
+
+  color: #062030;
+
+  background:
+    linear-gradient(
+      135deg,
+      #e7fbff,
+      #72d9f7
+    );
+
+  font-weight: 800;
+
+  font-size: 11px;
+
+  letter-spacing: 1.5px;
+
+  box-shadow:
+    0 12px 30px
+    rgba(72, 195, 236, 0.15);
+}
+
+.arrow {
+  font-size: 18px;
+}
+
+/* =========================
+   DIVIDER
+========================= */
+
+.divider {
+  display: flex;
+
+  align-items: center;
+
+  gap: 10px;
+
+  margin: 24px 0 20px;
+}
+
+.divider span {
+  height: 1px;
+
+  flex: 1;
+
+  background:
+    rgba(255, 255, 255, 0.09);
+}
+
+.divider small {
+  color:
+    rgba(255, 255, 255, 0.25);
+
+  font-size: 8px;
+
+  letter-spacing: 1px;
+}
+
+/* =========================
+   SWITCH
+========================= */
+
+.switch {
+  display: flex;
+
+  justify-content: center;
+
+  gap: 6px;
+
+  color:
+    rgba(255, 255, 255, 0.4);
+
+  font-size: 11px;
+}
+
+.switch button {
+  padding: 0;
+
+  border: none;
+
+  background: none;
+
+  color: #8de4ff;
+
+  cursor: pointer;
+
+  font-weight: 600;
+}
+
+/* =========================
+   BOTTOM INFO
+========================= */
+
+.bottom-info {
+  position: absolute;
+
+  z-index: 10;
+
+  bottom: 25px;
+
+  left: 45px;
+
+  color:
+    rgba(255, 255, 255, 0.35);
+
+  font-size: 8px;
+
+  letter-spacing: 2px;
+}
+
+.bottom-info span {
+  color: #8de4ff;
+
+  margin-right: 7px;
+
+  animation:
+    pulse 2s infinite;
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media(max-width: 900px) {
+
+  .content {
+    justify-content: center;
+
+    padding: 80px 20px 30px;
+  }
+
+  .intro {
+    display: none;
+  }
+
+  .logo {
+    left: 20px;
+
+    top: 20px;
+  }
+
+  .bottom-info {
+    left: 20px;
+  }
+
+}
+
+@media(max-height: 750px) {
+
+  .card-content {
+    padding: 25px;
+  }
+
+  .field {
+    margin-bottom: 12px;
+  }
+
+}
